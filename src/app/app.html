@@ -1,0 +1,22 @@
+<main class="relative h-screen w-screen overflow-hidden bg-[#04060f] select-none">
+  <!-- Escena 3D Open-Air a pantalla completa (100vw x 100vh) -->
+  <app-venue-canvas class="block h-full w-full" />
+
+  <!-- Viñeta cinematográfica sutil en los bordes -->
+  <div
+    class="pointer-events-none fixed inset-0 z-10"
+    style="background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0) 58%, rgba(3, 5, 12, 0.56) 100%)"
+  ></div>
+
+  <!-- Interfaz flotante minimalista (HUD) -->
+  <app-hud />
+
+  <!-- Módulos de venta y administración (ocultos cuando enableTicketing = false) -->
+  @if (config.enableTicketing && state.isCheckoutOpen()) {
+    <app-checkout-modal />
+  }
+
+  @if (config.enableTicketing && state.isAdminOpen()) {
+    <app-admin-panel />
+  }
+</main>
